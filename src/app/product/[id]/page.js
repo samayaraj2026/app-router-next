@@ -42,6 +42,7 @@ export default function ProductPage({ params }) {
             <p><strong>Description:</strong> {product?.description}</p>
             <p> <strong>Tag:</strong>{product?.tags?.join(', ')} </p>
             <p><strong>warrantyInformation:</strong> {product?.warrantyInformation}</p>
+            <p><strong>availabilityStatus:</strong> <span className='text-cyan-500 font-semibold'>{product?.availabilityStatus}</span></p>
             <p><strong>discountPercentage:</strong>{product?.discountPercentage > 0 && (
               <span style={{
                 backgroundColor: '#ff4d4f',
@@ -52,7 +53,9 @@ export default function ProductPage({ params }) {
                 fontWeight: 'bold',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px'
+                gap: '4px',
+                marginTop: "8px",
+                marginLeft: "3px"
               }}>
                 {product.discountPercentage}% OFF
               </span>

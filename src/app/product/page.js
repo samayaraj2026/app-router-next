@@ -5,7 +5,7 @@ import Error from "./error";
 
 export async function getProducts() {
   try {
-    const response = await fetch("https://dummyjson.com/products");
+    const response = await fetch("/api/product");
     const data = await response.json();
     return data.products;
   }

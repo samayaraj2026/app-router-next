@@ -63,6 +63,9 @@ export default function Cart() {
                                             <p className="mt-2 text-sm text-gray-700 line-clamp-2">
                                                 {item?.shippingInformation}
                                             </p>
+                                            <p className="mt-2 text-sm text-gray-700 line-clamp-2">
+                                                {item?.warrantyInformation}
+                                            </p>
                                             <p className="text-lg font-bold text-green-600 mt-3">
                                                 ${(item.price * item.quantity).toFixed(2)}
                                             </p>

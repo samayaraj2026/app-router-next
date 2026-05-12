@@ -1,6 +1,11 @@
 const config = {
   plugins: {
-    "@tailwindcss/postcss": {},
+    "@tailwindcss/postcss": {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    },
   },
 };
 
