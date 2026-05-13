@@ -10,7 +10,7 @@ export default function Navbar() {
     const count = cart.reduce((acc, item) => acc + item.quantity, 0)
 
     return (
-        <nav className="h-[50px] bg-sky-400 flex justify-around items-center text-white font-semibold text-lg">
+        <nav className="h-[50px] bg-sky-400 flex items-center justify-between px-6 md:justify-around text-white font-semibold text-lg">
             <Link href="/"><h2 className="flex"><img src='/vercel.svg' width={30} height={30} className="mr-2" />Next-App</h2></Link>
             <Link href="/" className="border-b-2 border-transparent transition-colors duration-300 hover:border-white">Home</Link>
             <Link href="/about" className="border-b-2 border-transparent transition-colors duration-300 hover:border-white" >About</Link>
@@ -26,3 +26,4 @@ export default function Navbar() {
         </nav>
     )
 }
+

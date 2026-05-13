@@ -4,7 +4,7 @@ import useCartStore from "@/store/useCartStore";
 
 export default function ProductCard({ product }) {
     const addItem = useCartStore((state) => state.addItem)
-    const decreaseItem = useCartStore((state)=>state.decreaseItem)
+    const decreaseItem = useCartStore((state) => state.decreaseItem)
     const cart = useCartStore((state) => state.cart)
 
     const cartItem = cart.find(item => item.id === product.id)
