@@ -3,16 +3,18 @@ import useCartStore from '@/store/useCartStore';
 import Link from 'next/link';
 import BackButton from '../components/Button';
 import ReactStars from 'react-stars';
-
+// import { useAuth } from '../components/AuthProvider';
+import { redirect } from 'next/navigation';
 
 export default function Cart() {
+    // const { user} = useAuth();
     const { cart, removeItem, addItem, decreaseItem } = useCartStore();
     const totalAmount = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
     return (
         <>
             <BackButton />
-            <div className="container mx-auto px-4 py-8">
+           <div className="container mx-auto px-4 py-8">
                 <h1 className="text-center text-3xl font-semibold mb-8">Your Cart</h1>
 
                 <div className="flex flex-col lg:flex-row gap-8">
@@ -100,7 +102,8 @@ export default function Cart() {
                         </div>
                     )}
                 </div>
-            </div>
+            </div> 
         </>
     );
 }
+

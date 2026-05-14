@@ -1,47 +1,47 @@
 let cart = [];
 
 export async function GET() {
-
-    return Response.json(cart);
+  return Response.json(cart);
 }
 
 export async function POST(request) {
-    const body = await request.json();
-    const exists = cart.find(item => item.id === body.id);
+  const body = await request.json();
+  const exists = cart.find((item) => item.id === body.id);
 
-    if (!exists) {
-        cart.push(body);
-    }
+  if (!exists) {
+    cart.push({ ...body, quantity: 1 });
+  }
 
-    return Response.json({
-        message: exists ? "Already in cart" : "Item Added",
-        cart
-    });
+  return Response.json({
+    message: exists ? "Already in cart" : "Item Added",
+    cart,
+  });
 }
 
 export async function DELETE(request) {
-    const body = await request.json();
+  const body = await request.json();
+  cart = cart.filter((item) => item.id !== body.id);
 
-    cart = cart.filter((item) => item.id !== body.id);
-
-    return Response.json({
-        message: "Item Removed",
-        cart,
-    });
+  return Response.json({
+    message: "Item Removed",
+    cart,
+  });
 }
 
-export async function DECREASE(request) {
-    const body = await request.json();
+export async function PATCH(request) {
 
-    cart = cart.map((item) =>
-        item.id === productId
-            ? { ...item, quantity: Math.max(0, item.quantity - 1) }
-            : item
+  const body = await request.json();
+
+  cart = cart
+    .map((item) =>
+      item.id === body.id
+        ? { ...item, quantity: Math.max(0, item.quantity - 1) }
+        : item
     )
-        .filter((item) => item.quantity > 0)
+    .filter((item) => item.quantity > 0);
 
-    return Response.json({
-        message: "Item Removed",
-        cart,
-    });
+  return Response.json({
+    message: "Item Decreased",
+    cart,
+  });
 }
