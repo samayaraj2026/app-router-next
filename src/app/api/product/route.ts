@@ -1,7 +1,10 @@
-import { NextResponse } from 'next/server';
 
-export async function GET() {
-    const products = {
+
+import { NextResponse } from "next/server";
+import { ProductsApiResponse } from "@/types";
+
+export async function GET(): Promise<NextResponse<ProductsApiResponse>> {
+    const products:ProductsApiResponse = {
         "products": [
             {
                 "id": 1,
@@ -614,6 +617,6 @@ export async function GET() {
                 "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp"
             }]
     };
-    return NextResponse.json(products);
-}
 
+  return NextResponse.json(products);
+}
