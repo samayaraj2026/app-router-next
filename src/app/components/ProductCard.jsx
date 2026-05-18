@@ -20,7 +20,7 @@ export default function ProductCard({ product }) {
           className="h-40 w-full object-contain"
         />
       </div>
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-4 flex flex-col flexb-1 justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug">{product?.title}</p>
           <p className="text-base font-bold text-gray-700 mt-1">${product?.price}</p>
@@ -28,7 +28,7 @@ export default function ProductCard({ product }) {
         <div className="flex gap-2 flex-wrap">
           <Link href={`/product/${product.id}`}>
             <button className="text-xs text-white font-semibold bg-green-500 hover:bg-green-600 px-3 py-1.5 rounded-lg transition">
-              View →
+              View 
             </button>
           </Link>
 

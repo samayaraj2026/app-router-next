@@ -3,18 +3,15 @@ import useCartStore from '@/store/useCartStore';
 import Link from 'next/link';
 import BackButton from '../components/Button';
 import ReactStars from 'react-stars';
-// import { useAuth } from '../components/AuthProvider';
-import { redirect } from 'next/navigation';
 
 export default function Cart() {
-    // const { user} = useAuth();
     const { cart, removeItem, addItem, decreaseItem } = useCartStore();
     const totalAmount = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
     return (
         <>
             <BackButton />
-           <div className="container mx-auto px-4 py-8">
+            <div className="container mx-auto px-4 py-8">
                 <h1 className="text-center text-3xl font-semibold mb-8">Your Cart</h1>
 
                 <div className="flex flex-col lg:flex-row gap-8">
@@ -96,13 +93,15 @@ export default function Cart() {
                                     <span>${totalAmount.toFixed(2)}</span>
                                 </div>
                             </div>
-                            <button className="w-full mt-6 bg-orange-500 text-white font-bold py-3 rounded-lg uppercase hover:bg-orange-600 transition" onClick={() => alert('Proceeding to Checkout')}>
-                                Place Order
-                            </button>
+                            <Link href="/checkout">
+                                <button className="w-full mt-6 bg-orange-500 text-white font-bold py-3 rounded-lg uppercase hover:bg-orange-600 transition">
+                                    Place Order
+                                </button>
+                            </Link>
                         </div>
                     )}
                 </div>
-            </div> 
+            </div>
         </>
     );
 }
