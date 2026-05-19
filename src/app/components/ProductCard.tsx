@@ -10,12 +10,14 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps): React.ReactElement {
-  const addItem     = useCartStore((state) => state.addItem);
-  const decreaseItem= useCartStore((state) => state.decreaseItem);
-  const cart        = useCartStore((state) => state.cart);
+  const addItem = useCartStore((state) => state.addItem);
+  const decreaseItem = useCartStore((state) => state.decreaseItem);
+  const cart = useCartStore((state) => state.cart);
 
   const cartItem = cart.find((item) => item.id === product.id);
   const quantity = cartItem ? cartItem.quantity : 0;
+
+
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden flex flex-col h-full">
@@ -38,7 +40,7 @@ export default function ProductCard({ product }: ProductCardProps): React.ReactE
         <div className="flex gap-2 flex-wrap">
           <Link href={`/product/${product.id}`}>
             <button className="text-xs text-white font-semibold bg-green-500 hover:bg-green-600 active:bg-green-700 px-3 py-1.5 rounded-lg transition">
-              View →
+              View 
             </button>
           </Link>
 
