@@ -11,6 +11,8 @@ const navLinks: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/product", label: "Product" },
+  { href: "/order", label: "Order" },
+
 ];
 
 export default function Navbar(): React.ReactElement {

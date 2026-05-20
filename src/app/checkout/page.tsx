@@ -4,19 +4,47 @@ import { useSession } from "next-auth/react";
 import useCartStore from "@/store/useCartStore";
 import Link from "next/link";
 import BackButton from "../components/Button";
+import { useRouter } from "next/navigation";
 
 export default function CheckoutPage(): React.ReactElement {
   const { data: session } = useSession();
   const { cart, clearItem } = useCartStore();
-  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const router = useRouter();
 
-  const handleOrder = (): void => {
-    alert(`Order placed successfully! Thank you, ${session?.user?.name ?? "Guest"}`);
-    clearItem();
+  const handleOrder = async (): Promise<void> => {
+    if (cart.length === 0) return;
+
+    const orderData = {
+      shippingDetails: { firstName, lastName, email: session?.user?.email },
+      items: cart,
+      total: total
+    };
+
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData),
+      });
+
+      if (response.ok) {
+        alert("Order placed successfully!");
+        clearItem();
+        router.push("/order");
+      }
+    } catch (error) {
+      console.error("Order failed", error);
+    }
   };
 
+
+  console.log("cart details--->", cart);
+
+  const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+
   const firstName = session?.user?.name?.split(" ")[0] ?? "";
-  const lastName  = session?.user?.name?.split(" ")[1] ?? "";
+  const lastName = session?.user?.name?.split(" ")[1] ?? "";
 
   return (
     <div className="min-h-screen bg-gray-50">
