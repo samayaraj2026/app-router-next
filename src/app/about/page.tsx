@@ -33,13 +33,10 @@ export default function About(): React.ReactElement {
 
             <div className="flex flex-col gap-6 lg:items-start items-center text-center lg:text-left order-2 lg:order-1">
               <h2 className="text-gray-900 text-3xl sm:text-4xl font-bold leading-snug">
-                Building Stronger Communities through Collaboration and Empowerment
+                Discover Premium Essentials for Your Lifestyle
               </h2>
               <p className="text-gray-500 text-base leading-relaxed max-w-prose">
-                Through collaboration, diverse perspectives and strengths are leveraged to create
-                inclusive environments where everyone has the opportunity to thrive. This approach
-                not only fosters personal growth and achievement but also strengthens the fabric of
-                society.
+                Welcome to your ultimate destination for high-quality, sustainable goods. We believe that everyday essentials should be both beautiful and built to last. Browse our latest collections and find exactly what you need to elevate your daily routine—all from the comfort of your home.
               </p>
               <Link href="/product">
                 <button className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-300 rounded-lg text-white text-sm font-semibold shadow w-full sm:w-auto">
@@ -51,7 +48,7 @@ export default function About(): React.ReactElement {
             <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
               <img
                 src="/about-cart.jpg"
-                className="w-full max-w-md rounded-3xl object-cover h-64 sm:h-80 lg:h-96"
+                className="w-full max-w-md rounded-3xl object-cover h-64 sm:h-80 lg:h-96 animate-pulse bg-gray-200 h-6 w-3/4 rounded"
                 width={500}
                 alt="About Us"
               />
@@ -63,7 +60,7 @@ export default function About(): React.ReactElement {
 
       <div className="bg-gray-200 dark:bg-gray-900 w-full px-4 sm:px-8 py-10 sm:py-16">
         <p className="text-base sm:text-lg text-center font-medium mb-8 dark:text-gray-100">
-          Hover through the cards to see the magic ✨
+          Hover through the cards to see the magic
         </p>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

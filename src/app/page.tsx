@@ -3,8 +3,6 @@ import Link from "next/link";
 export default function Home(): React.ReactElement {
   return (
     <div className="min-h-screen">
-
-
       <section className="px-4 sm:px-6 lg:px-10 py-10 md:py-16">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 items-center justify-between">
           <div className="flex-1 text-center md:text-left">
@@ -34,8 +32,6 @@ export default function Home(): React.ReactElement {
 
       <section className="px-4 sm:px-6 lg:px-10 pb-16">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
-
-
           <div className="flex-1 bg-[#fdf5ed] rounded-2xl p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="flex-1">

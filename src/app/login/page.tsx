@@ -34,7 +34,7 @@ export default function LoginPage(): React.ReactElement {
     setLoading(false);
 
     if (result?.error) {
-      setError("Invalid email or password. Try admin@example.com / admin123");
+      setError("Invalid email or password.");
     } else {
       router.push("/");
       router.refresh();
@@ -100,7 +100,12 @@ export default function LoginPage(): React.ReactElement {
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Don&apos;t have an account?{" "}
-          <Link href="/" className="text-indigo-600 hover:underline font-medium">
+          <Link href="/register" className="text-indigo-600 hover:underline font-medium">
+            Register here
+          </Link>
+        </p>
+        <p className="text-center text-sm text-gray-500 mt-2">
+          <Link href="/" className="text-gray-600 hover:underline font-medium">
             Back to Home
           </Link>
         </p>
